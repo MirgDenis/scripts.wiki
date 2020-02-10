@@ -8,3 +8,14 @@ Edit your ~/.tmux.conf and add lines:
 ```
 set-window-option -g xterm-keys on
 ```
+
+## Grep
+### Grep by config file with comments and empty lines removing
+```
+cat <config_path> | grep -v '^$\|^#'
+```
+
+**-v** - select non-matching lines<br />
+**^$** - remove empty lines<br />
+**\\|** - logical and<br />
+**^#** - remove anything which starts with #<br />
