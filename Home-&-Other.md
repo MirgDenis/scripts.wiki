@@ -19,3 +19,11 @@ cat <config_path> | grep -v '^$\|^#'
 **^$** - remove empty lines<br />
 **\\|** - logical and<br />
 **^#** - remove anything which starts with #<br />
+
+
+## Apt
+### Gracefully add repo
+```
+wget -qO - <key_url> | sudo apt-key add -
+echo "deb <repo_url> bionic main" > /etc/apt/sources.list.d/<repo_name>.list
+```
