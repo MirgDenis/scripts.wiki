@@ -26,4 +26,10 @@ cat <config_path> | grep -v '^$\|^#'
 ```
 wget -qO - <key_url> | sudo apt-key add -
 echo "deb <repo_url> bionic main" > /etc/apt/sources.list.d/<repo_name>.list
+{
+        echo 'Package: *'
+        echo 'Pin: release o=<release_name>'
+        echo 'Pin-Priority: 999'
+} > /etc/apt/preferences.d/<repo_name>
 ```
+In case of Dockerfile you can use **ADD** to download repo key inside container and avoid installing extra packages for downloading repo key.
