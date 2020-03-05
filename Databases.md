@@ -12,5 +12,5 @@ DROP DATABASE <db_name>;
 CREATE DATABASE <db_name>;
 
 # From source DB execute following command to migrate DB
-pg_dump -C -h localhost -U <db_user> <db_name> | psql -h <remote_address> -U <db_name> <db_user>
+pg_dump -C -h localhost -U <db_user> <db_name> | psql -h <remote_address> -U <db_user> <db_name>
 ```
