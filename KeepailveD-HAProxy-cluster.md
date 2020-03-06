@@ -12,3 +12,18 @@ vrrp_instance VIP {
         }
 }
 ```
+### HAProxy config
+Add following line to /etc/sysctl.conf
+`net.ipv4.ip_nonlocal_bind=1`
+and run
+`sysctl -p`
+HAPproxy listen section for k8s
+```
+listen k8s-api
+        bind 10.188.239.14:8080
+        option tcplog
+        option tcp-check
+        server k8s-master-0 10.188.239.20:6443 check
+        server k8s-master-1 10.188.239.7:6443 check
+        server k8s-master-2 10.188.239.9:6443 check
+```
