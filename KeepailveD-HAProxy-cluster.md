@@ -16,8 +16,8 @@ vrrp_instance VIP {
 Add following line to /etc/sysctl.conf
 `net.ipv4.ip_nonlocal_bind=1`
 and run
-`sysctl -p`
-\nHAPproxy listen section for k8s
+`sysctl -p`  
+HAPproxy listen section for k8s
 ```
 listen k8s-api
         bind 10.188.239.14:8080
