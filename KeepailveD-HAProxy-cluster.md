@@ -21,6 +21,7 @@ HAPproxy listen section for k8s:
 ```
 listen k8s-api
         bind 10.188.239.14:8080
+        mode tcp
         option tcplog
         option tcp-check
         server k8s-master-0 10.188.239.20:6443 check
