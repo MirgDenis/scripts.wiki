@@ -14,7 +14,7 @@ set -g terminal-overrides "xterm*:kLFT5=\eOD:kRIT5=\eOC:kUP5=\eOA:kDN5=\eOB:smkx
 ```
 
 ## Grep
-### Grep by config file with comments and empty lines removing
+### Grep by config file without comments and empty lines
 ```
 cat <config_path> | grep -v '^$\|^#'
 ```
