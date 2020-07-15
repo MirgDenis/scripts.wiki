@@ -26,7 +26,7 @@ cat <config_path> | grep -v '^$\|^#'
 
 
 ## Apt
-### Gracefully add repo
+### Adding repo gracefully 
 ```
 wget -qO - <key_url> | sudo apt-key add -
 echo "deb <repo_url> bionic main" > /etc/apt/sources.list.d/<repo_name>.list
@@ -37,3 +37,18 @@ echo "deb <repo_url> bionic main" > /etc/apt/sources.list.d/<repo_name>.list
 } > /etc/apt/preferences.d/<repo_name>
 ```
 In case of Dockerfile you can use **ADD** to download repo key inside container and avoid installing extra packages for downloading repo key.
+
+## Golang
+### Debuging in Docker
+Run golang container with security options
+```
+docker run -it --rm --security-opt=seccomp:unconfined golang bash
+```
+Get delve
+```
+go get github.com/derekparker/delve/cmd/dlv
+```
+Get application for debugging, and start debugging with following command
+```
+dlv debug <path to main (optional if you are in folder with it)> -- <parameters, flags etc.>
+```
