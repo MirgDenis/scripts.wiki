@@ -53,17 +53,58 @@ Get application for debugging, and start debugging with following command
 dlv debug <path to main (optional if you are in folder with it)> -- <parameters, flags etc.>
 ```
 
-## Virtualiztion
+## Virtualization
 ### Running aarch64 VM on x86 processor
-DRFAT
-
-Req pkgs:
-qemu-efi
-qemu-system-aarch64
-libvirt-bin
+Install packages
 
 ```
-virt-install --machine=virt --arch=aarch64 --boot loader=/usr/share/qemu-efi/QEMU_EFI.fd --name=bionic-vm2 --boot cdrom,hd --network=defa
-ult,model=virtio --disk path=/var/lib/libvirt/images/test,format=raw,device=disk,bus=virtio,cache=none --memory=2048 --vcpu=2 --cdrom=/var/lib/libvirt/images/test-cid
-ata
+apt update
+apt install libvirt-bin qemu-efi qemu-system-aarch64 virtinst
+```
+
+Download cloud image and generate cloud-init iso. Then use following virt-install command to run VM.
+
+```
+virt-install --name=test --machine=virt --arch=aarch64 --memory=2048 --vcpu=2 \
+             --boot cdrom,hd --network=default,model=virtio --noautoconsole \
+             --disk path=/var/lib/libvirt/images/test,format=raw,device=disk,bus=virtio,cache=none --cdrom=/var/lib/libvirt/images/test-config
+```
+
+To delete this VM you need to delete nvram vars for UEFI.
+```
+virsh undefine test
+rm /var/lib/libvirt/qemu/nvram/test_VARS.fd
+virsh destroy test
+```
+
+### Creating cloud-init iso
+
+```
+apt update
+apt install genisoimage
+```
+
+Create directory, and put there meta-data and user-data. Substtitute ... with your values.
+NOTE: you can use meta-data for network configuration.
+
+```
+mkdir cloud-init
+cat << EOF >> ./cloud-init/user-data
+#cloud-config
+password: ...
+chpasswd: { expire: False }
+ssh_authorized_keys:
+  - ssh-rsa ...
+EOF
+cat << EOF >> ./cloud-init/meta-data
+instance-id: ...
+hostname: ...
+local-hostname: ...
+EOF
+```
+
+Generate ISO
+
+```
+mkisofs -o "/var/lib/libvirt/images/test-config" -V cidata -r -J --quiet ./cloud-init/meta-data
 ```
