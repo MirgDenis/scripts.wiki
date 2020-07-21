@@ -52,3 +52,13 @@ Get application for debugging, and start debugging with following command
 ```
 dlv debug <path to main (optional if you are in folder with it)> -- <parameters, flags etc.>
 ```
+
+## Virtualiztion
+### Running aarch64 VM on x86 processor
+DRFAT
+
+```
+virt-install --machine=virt --arch=aarch64 --boot loader=/usr/share/qemu-efi/QEMU_EFI.fd --name=bionic-vm2 --boot cdrom,hd --network=defa
+ult,model=virtio --disk path=/var/lib/libvirt/images/test,format=raw,device=disk,bus=virtio,cache=none --memory=2048 --vcpu=2 --cdrom=/var/lib/libvirt/images/test-cid
+ata
+```
