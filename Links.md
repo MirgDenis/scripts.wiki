@@ -1,0 +1,1 @@
+https://www.gnu.org/software/diffutils/manual/html_node/Detailed-Unified.html - unified diff format description
