@@ -14,7 +14,7 @@ sysctl -w vm.nr_hugepages=512
 ```
 https://opendev.org/openstack/openstack-helm-images/src/branch/master/openvswitch/Dockerfile.ubuntu_bionic-dpdk
 ```
-4) Create run script
+4) Create run script.<br>**Note**: init script can become obsolete, as well as Dockerfile mentioned above.
 ```
 cat << EOF >> /tmp/run.sh
 #!/bin/bash
