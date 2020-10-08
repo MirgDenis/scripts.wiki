@@ -1,5 +1,5 @@
 Creation date October 2020\
-Following instruction works for OVS 2.11 DPDK 18.11.5, due to this patch https://patches.dpdk.org/patch/60354/ is is impossible to run OVS 2.11 with DPDK 18.11.6
+Following instruction works for OVS 2.11 DPDK 18.11.5, due to this patch https://patches.dpdk.org/patch/60354/ is is impossible to run OVS 2.11 with DPDK 18.11.6\
 To run OVS-DPD in container: 
 1) Add vfio-pci module
 ```
