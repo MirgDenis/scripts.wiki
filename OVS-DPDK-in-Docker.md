@@ -48,6 +48,21 @@ docker run -it --rm --privileged --network host -v /dev/hugepages:/mnt/huge -v /
 ```
 bash -x /tmp/run.sh
 ```
+7) Enter container in other console
+```
+docker exec -it dpdk bash
+```
+8) Unbind/Bind interface. Do not use interface with SSH session!!!
+```
+dpdk-devbind.py -u <PCI_ID>
+dpdk-devbind.py -b vfio-pci <PCI_ID>
+dpdk-devbind.py -s
+```
+6) Create bridge and port
+```
+ovs-vsctl add-br br0 -- set bridge br0 datapath_type=netdev
+ovs-vsctl add-port br0 dpdk0 -- set Interface dpdk0 type=dpdk options:dpdk-devargs=<PCI_ID>
+```
 
 ### Useful links:
 https://www.redhat.com/en/blog/hands-vhost-user-warm-welcome-dpdk  
