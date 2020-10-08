@@ -1,14 +1,21 @@
-As for October 2020
+Creation date October 2020\
 Following instruction works for OVS 2.11 DPDK 18.11.5, due to this patch https://patches.dpdk.org/patch/60354/ is is impossible to run OVS 2.11 with DPDK 18.11.6
 To run OVS-DPD in container: 
 1) Add vfio-pci module
-```modprobe vfio enable_unsafe_noiommu_mode=1```
-```modprobe vfio-pci```
+```
+modprobe vfio enable_unsafe_noiommu_mode=1
+modprobe vfio-pci
+```
 2) Add hugepages
+```
 sysctl -w vm.nr_hugepages=512
+```
 3) Build Dockerimage
+```
 https://opendev.org/openstack/openstack-helm-images/src/branch/master/openvswitch/Dockerfile.ubuntu_bionic-dpdk
+```
 4) Create run script
+```
 cat << EOF >> /tmp/run.sh
 #!/bin/bash
 mkdir -p /var/run/openvswitch/vhostuse
@@ -32,11 +39,16 @@ ovs-vsctl --no-wait set Open_vSwitch . other_config:vhost-sock-dir=vhostuser
 ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-init=true
 ovs-vswitchd unix:$DB_SOCK --pidfile=$PID_D
 EOF
+```
 5) Run container
+```
 docker run -it --rm --privileged --network host -v /dev/hugepages:/mnt/huge -v /tmp:/tmp -v /dev/vfio:/dev/vfio --name dpdk <image> bash
+```
 6) Start OVSDB and OVS
+```
 bash -x /tmp/run.sh
+```
 
-Useful links:
+### Useful links:
 https://www.redhat.com/en/blog/hands-vhost-user-warm-welcome-dpdk
 https://doc.dpdk.org/guides-18.11/nics/virtio.html
