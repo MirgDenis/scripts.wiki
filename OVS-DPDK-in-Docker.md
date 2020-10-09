@@ -16,7 +16,6 @@ https://opendev.org/openstack/openstack-helm-images/src/branch/master/openvswitc
 ```
 4) Create run script.<br>**Note**: init script can become obsolete, as well as Dockerfile mentioned above.
 ```
-cat << EOF >> /tmp/run.sh
 #!/bin/bash
 mkdir -p /var/run/openvswitch/vhostuse
 mkdir -p /etc/openvswitch
@@ -38,7 +37,6 @@ ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-socket-mem=512
 ovs-vsctl --no-wait set Open_vSwitch . other_config:vhost-sock-dir=vhostuser
 ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-init=true
 ovs-vswitchd unix:$DB_SOCK --pidfile=$PID_D
-EOF
 ```
 5) Run container
 ```
