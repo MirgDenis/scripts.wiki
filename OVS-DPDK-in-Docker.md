@@ -17,7 +17,7 @@ https://opendev.org/openstack/openstack-helm-images/src/branch/master/openvswitc
 4) Create run script.<br>**Note**: init script can become obsolete, as well as Dockerfile mentioned above.
 ```
 #!/bin/bash
-mkdir -p /var/run/openvswitch/vhostuse
+mkdir -p /var/run/openvswitch/vhostuser
 mkdir -p /etc/openvswitch
 mkdir -p /run/openvswitch
 export DB_SOCK=/var/run/openvswitch/db.sock
