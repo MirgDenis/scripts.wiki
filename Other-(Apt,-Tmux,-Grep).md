@@ -108,3 +108,9 @@ Generate ISO
 ```
 mkisofs -o "/var/lib/libvirt/images/test-config" -V cidata -r -J --quiet ./cloud-init/meta-data
 ```
+
+##LDAP
+How to search in ldap with host, port, username, password and pagination
+```
+ldapsearch -x -D <username> -w <password> -H <protocol://host:port> -E pr=2147483647/noprompt -b <DN to search>
+```
