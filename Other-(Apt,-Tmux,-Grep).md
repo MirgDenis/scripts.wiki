@@ -114,3 +114,14 @@ How to search in ldap with host, port, username, password and pagination
 ```
 ldapsearch -x -D <username> -w <password> -H <protocol://host:port> -E pr=2147483647/noprompt -b <DN to search>
 ```
+
+## VIM indentation broken via Putty 
+In case if indentation in Vim via Putty is broken (typically experienced during pasting text), you need to add following line to ~/.vimrc
+```
+if &term =~ "screen"                                                   
+    let &t_BE = "\e[?2004h"                                              
+    let &t_BD = "\e[?2004l"                                              
+    exec "set t_PS=\e[200~"                                              
+    exec "set t_PE=\e[201~"                                              
+endif
+```
